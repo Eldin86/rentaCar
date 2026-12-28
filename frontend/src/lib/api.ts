@@ -1,8 +1,8 @@
 import type { Car } from "@/types/car";
 
-const API_URL = process.env.API_URL || "http://localhost:4000/api";
+const API_URL = process.env.API_URL;
 
-if (!process.env.API_URL) throw new Error("BACKEND URL is not set");
+if (!API_URL) throw new Error("BACKEND URL is not set");
 
 export async function getCars(): Promise<Car[]> {
   const res = await fetch(`${API_URL}/cars`);
