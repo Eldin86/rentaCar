@@ -1,0 +1,82 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Category {
+  SMALL
+  COMPACT
+  SEDAN
+  SUV
+  VAN
+}
+
+enum Transmission {
+  MANUAL
+  AUTOMATIC
+}
+
+enum FuelType {
+  PETROL
+  DIESEL
+  ELECTRIC
+  HYBRID
+}
+
+enum CarStatus {
+  AVAILABLE
+  RENTED
+  MAINTENANCE
+  RETIRED
+}
+
+model Car {
+  id           Int          @id @default(autoincrement())
+  brand        String
+  model        String
+  year         Int
+  plate        String       @unique
+  category     Category
+  transmission Transmission
+  fuel         FuelType
+  seats        Int
+  pricePerDay  Decimal      @db.Decimal(10, 2)
+  location     String
+  status       CarStatus    @default(AVAILABLE)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  bookings     Booking[]
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model Booking {
+  id             Int           @id @default(autoincrement())
+  carId          Int
+  car            Car           @relation(fields: [carId], references: [id], onDelete: Restrict)
+  startDate      DateTime
+  endDate        DateTime
+  pickupLocation String
+  firstName      String
+  lastName       String
+  email          String
+  phone          String
+  licenseNumber  String
+  totalPrice     Decimal       @db.Decimal(10, 2)
+  status         BookingStatus @default(CONFIRMED)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @default(now()) @updatedAt
+}

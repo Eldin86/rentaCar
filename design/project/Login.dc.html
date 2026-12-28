@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>Prijava i registracija</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1D4ED8;text-decoration:none}a:hover{color:#1E3A8A}
+input,button{font:inherit}
+.f{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;color:#5B6474}
+.f input{height:48px;border:1px solid #D5DAE1;border-radius:10px;padding:0 14px;color:#0E1525;font-weight:400;font-size:15px;box-sizing:border-box;min-width:0}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0E1525; background: #FFFFFF; min-height: 100vh; display: flex; flex-wrap: wrap">
+
+<section style="flex: 1 1 480px; background: #1D4ED8; color: #FFFFFF; padding: 48px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: 420px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FFFFFF"></rect><path d="M7 19c0-1.5 1-2.3 2.4-2.5l3-.4 3-3.4c.6-.6 1.4-1 2.3-1h3.1c1 0 1.8.4 2.4 1.1l2.3 2.8c1 .2 1.5 1 1.5 2v1.6c0 .4-.3.8-.8.8H8c-.6 0-1-.4-1-1z" fill="#1D4ED8"></path><circle cx="11.5" cy="20.5" r="2.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"></circle><circle cx="22.5" cy="20.5" r="2.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"></circle></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">RentaCar</span>
+</a>
+<div>
+<h2 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; max-width: 440px">Tvoje rezervacije, uvijek pri ruci</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #DCE6FD; max-width: 420px">Sa nalogom brže rezervišeš, pratiš status i otkazuješ u par klikova.</p>
+</div>
+<svg viewBox="0 0 240 100" style="width: 70%; max-width: 380px; color: #FFFFFF; opacity: 0.95" aria-hidden="true"><path d="M18 70C18 60 24 56 34 54L70 50 96 30C102 25 110 22 120 22H160C170 22 178 26 186 33L204 50 218 54C226 56 230 62 230 70V74C230 77 228 78 225 78H210A22 22 0 0 0 166 78H82A22 22 0 0 0 38 78H22C19 78 18 76 18 74Z" fill="currentColor"></path><path d="M104 34C108 30 113 28 120 28H140V50H84Z" fill="#1D4ED8" opacity=".35"></path><path d="M146 28H160C168 28 174 31 180 37L192 50H146Z" fill="#1D4ED8" opacity=".35"></path><circle cx="60" cy="78" r="16" fill="#0E1525"></circle><circle cx="60" cy="78" r="7" fill="#CFD5DE"></circle><circle cx="188" cy="78" r="16" fill="#0E1525"></circle><circle cx="188" cy="78" r="7" fill="#CFD5DE"></circle></svg>
+</section>
+
+<section style="flex: 1 1 480px; padding: 48px 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<div style="width: 100%; max-width: 400px">
+<div role="tablist" aria-label="Prijava ili registracija" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #F1F3F6; border-radius: 12px; padding: 4px; margin-bottom: 32px">
+<button type="button" role="tab" aria-selected="{{isLogin}}" onClick="{{showLogin}}" style="height: 44px; border: 0; border-radius: 9px; font-weight: 600; font-size: 15px; cursor: pointer; background: {{loginBg}}; color: {{loginColor}}; box-shadow: {{loginShadow}}">Prijava</button>
+<button type="button" role="tab" aria-selected="{{isRegister}}" onClick="{{showRegister}}" style="height: 44px; border: 0; border-radius: 9px; font-weight: 600; font-size: 15px; cursor: pointer; background: {{regBg}}; color: {{regColor}}; box-shadow: {{regShadow}}">Registracija</button>
+</div>
+
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 32px">Dobro došao nazad</h1>
+<p style="margin: 0 0 28px; color: #5B6474; font-size: 15px">Prijavi se da vidiš svoje rezervacije.</p>
+<form style="display: flex; flex-direction: column; gap: 18px">
+<label class="f">Email<input type="email" placeholder="ime@primjer.ba"></label>
+<label class="f">Lozinka<input type="password" placeholder="••••••••"></label>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px">
+<label style="display: flex; align-items: center; gap: 8px; color: #5B6474"><input type="checkbox" style="width: 18px; height: 18px; margin: 0; accent-color: #1D4ED8">Zapamti me</label>
+<a href="#" style="font-weight: 600">Zaboravljena lozinka?</a>
+</div>
+<a href="MyBookings.dc.html" style="height: 50px; display: flex; align-items: center; justify-content: center; background: #1D4ED8; color: #FFFFFF; border-radius: 12px; font-weight: 600; font-size: 16px; margin-top: 8px">Prijavi se</a>
+</form>
+</sc-if>
+
+<sc-if value="{{isRegister}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 32px">Napravi nalog</h1>
+<p style="margin: 0 0 28px; color: #5B6474; font-size: 15px">Traje manje od minute.</p>
+<form style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label class="f">Ime<input type="text" placeholder="Amar"></label>
+<label class="f">Prezime<input type="text" placeholder="Hodžić"></label>
+</div>
+<label class="f">Email<input type="email" placeholder="ime@primjer.ba"></label>
+<label class="f">Lozinka<input type="password" placeholder="Najmanje 8 znakova"></label>
+<label class="f">Ponovi lozinku<input type="password" placeholder="••••••••"></label>
+<a href="MyBookings.dc.html" style="height: 50px; display: flex; align-items: center; justify-content: center; background: #1D4ED8; color: #FFFFFF; border-radius: 12px; font-weight: 600; font-size: 16px; margin-top: 8px">Registruj se</a>
+</form>
+</sc-if>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'login' };
+  }
+  renderVals() {
+    const isLogin = this.state.tab === 'login';
+    const on = { bg: '#FFFFFF', color: '#0E1525', shadow: '0 1px 3px rgba(14,21,37,0.12)' };
+    const off = { bg: 'transparent', color: '#5B6474', shadow: 'none' };
+    const l = isLogin ? on : off, r = isLogin ? off : on;
+    return {
+      isLogin, isRegister: !isLogin,
+      showLogin: () => this.setState({ tab: 'login' }),
+      showRegister: () => this.setState({ tab: 'register' }),
+      loginBg: l.bg, loginColor: l.color, loginShadow: l.shadow,
+      regBg: r.bg, regColor: r.color, regShadow: r.shadow
+    };
+  }
+}
+</script>
+</body>
+</html>

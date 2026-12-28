@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>Detalji vozila</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#1D4ED8;text-decoration:none}a:hover{color:#1E3A8A}
+input,select,button{font:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0E1525; background: #F5F6F8; min-height: 100vh">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E3E6EB">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: #0E1525">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1D4ED8"></rect><path d="M7 19c0-1.5 1-2.3 2.4-2.5l3-.4 3-3.4c.6-.6 1.4-1 2.3-1h3.1c1 0 1.8.4 2.4 1.1l2.3 2.8c1 .2 1.5 1 1.5 2v1.6c0 .4-.3.8-.8.8H8c-.6 0-1-.4-1-1z" fill="#FFFFFF"></path><circle cx="11.5" cy="20.5" r="2.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5"></circle><circle cx="22.5" cy="20.5" r="2.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5"></circle></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">RentaCar</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<a href="Cars.dc.html" style="color: #1D4ED8; font-weight: 600">Vozila</a>
+<a href="Main.dc.html#kako" style="color: #0E1525">Kako funkcioniše</a>
+<a href="MyBookings.dc.html" style="color: #0E1525">Moje rezervacije</a>
+<a href="Login.dc.html" style="background: #1D4ED8; color: #FFFFFF; padding: 11px 20px; border-radius: 10px; font-weight: 600">Prijava</a>
+</div>
+</nav>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 96px">
+<nav aria-label="Putanja" style="font-size: 14px; color: #5B6474; margin-bottom: 24px; display: flex; gap: 8px; flex-wrap: wrap">
+<a href="Main.dc.html">Početna</a><span aria-hidden="true">/</span><a href="Cars.dc.html">Vozila</a><span aria-hidden="true">/</span><span style="color: #0E1525">Volkswagen Golf 8</span>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+<div style="background: #E8EEFD; border-radius: 20px; padding: 56px 40px; display: flex; justify-content: center; position: relative">
+<span style="position: absolute; top: 20px; left: 20px; background: #FFFFFF; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">Kompakt</span>
+<svg viewBox="0 0 240 100" style="width: 80%; max-width: 560px; color: #1D4ED8" aria-hidden="true"><ellipse cx="124" cy="94" rx="104" ry="5" fill="#C7D4F7"></ellipse><path d="M18 70C18 60 24 56 34 54L70 50 96 30C102 25 110 22 120 22H160C170 22 178 26 186 33L204 50 218 54C226 56 230 62 230 70V74C230 77 228 78 225 78H210A22 22 0 0 0 166 78H82A22 22 0 0 0 38 78H22C19 78 18 76 18 74Z" fill="currentColor"></path><path d="M104 34C108 30 113 28 120 28H140V50H84Z" fill="#FFFFFF" opacity=".85"></path><path d="M146 28H160C168 28 174 31 180 37L192 50H146Z" fill="#FFFFFF" opacity=".85"></path><circle cx="60" cy="78" r="16" fill="#1B2232"></circle><circle cx="60" cy="78" r="7" fill="#CFD5DE"></circle><circle cx="188" cy="78" r="16" fill="#1B2232"></circle><circle cx="188" cy="78" r="7" fill="#CFD5DE"></circle></svg>
+</div>
+
+<div>
+<h1 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 40px; letter-spacing: -0.02em">Volkswagen Golf 8</h1>
+<p style="margin: 0; color: #5B6474; font-size: 16px">ili slično vozilo iz iste kategorije · 2024. godište</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+<sc-for list="{{specs}}" as="s" hint-placeholder-count="6">
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 12px">
+<div style="width: 40px; height: 40px; border-radius: 10px; background: #F5F6F8; display: flex; align-items: center; justify-content: center; flex: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.icon}}"></path></svg>
+</div>
+<div><p style="margin: 0; font-size: 12px; color: #5B6474">{{s.label}}</p><p style="margin: 2px 0 0; font-weight: 600; font-size: 15px">{{s.value}}</p></div>
+</div>
+</sc-for>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px; padding: 28px">
+<h2 style="margin: 0 0 12px; font-size: 20px">O vozilu</h2>
+<p style="margin: 0 0 24px; color: #5B6474; line-height: 1.7; font-size: 15px">Pouzdan i ekonomičan kompakt, idealan za grad i duža putovanja. Prostran prtljažnik, automatski mjenjač i moderna oprema čine vožnju udobnom.</p>
+<h3 style="margin: 0 0 12px; font-size: 16px">Uključeno u cijenu</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px">
+<sc-for list="{{included}}" as="i" hint-placeholder-count="4">
+<li style="display: flex; align-items: center; gap: 10px; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>{{i}}</li>
+</sc-for>
+</ul>
+</div>
+</div>
+
+<aside style="flex: 1 1 320px; max-width: 100%; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 20px; padding: 28px; box-sizing: border-box; box-shadow: 0 12px 32px rgba(14,21,37,0.06)">
+<p style="margin: 0 0 24px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700">55 KM</span> <span style="color: #5B6474">/ dan</span></p>
+<form style="display: flex; flex-direction: column; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600; color: #5B6474">Lokacija preuzimanja
+<select style="height: 46px; border: 1px solid #D5DAE1; border-radius: 10px; padding: 0 12px; background: #FFFFFF; color: #0E1525"><option>Sarajevo – Aerodrom</option><option>Sarajevo – Centar</option></select>
+</label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600; color: #5B6474">Od
+<input type="date" value="2027-01-10" style="height: 46px; border: 1px solid #D5DAE1; border-radius: 10px; padding: 0 10px; color: #0E1525; box-sizing: border-box; min-width: 0">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600; color: #5B6474">Do
+<input type="date" value="2027-01-13" style="height: 46px; border: 1px solid #D5DAE1; border-radius: 10px; padding: 0 10px; color: #0E1525; box-sizing: border-box; min-width: 0">
+</label>
+</div>
+<div style="background: #F0FDF4; color: #166534; font-size: 14px; font-weight: 500; padding: 10px 12px; border-radius: 10px; display: flex; gap: 8px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Vozilo je slobodno za ove datume</div>
+<dl style="margin: 8px 0 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div style="display: flex; justify-content: space-between"><dt style="color: #5B6474">55 KM × 3 dana</dt><dd style="margin: 0">165 KM</dd></div>
+<div style="display: flex; justify-content: space-between"><dt style="color: #5B6474">Osnovno osiguranje</dt><dd style="margin: 0">Uključeno</dd></div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #E3E6EB; padding-top: 14px; font-weight: 700; font-size: 17px"><dt>Ukupno</dt><dd style="margin: 0">165 KM</dd></div>
+</dl>
+<a href="Booking.dc.html" style="height: 52px; display: flex; align-items: center; justify-content: center; background: #1D4ED8; color: #FFFFFF; border-radius: 12px; font-weight: 600; font-size: 16px">Rezerviši</a>
+<p style="margin: 0; text-align: center; color: #5B6474; font-size: 13px">Besplatno otkazivanje do 24h prije preuzimanja</p>
+</form>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      specs: [
+        { label: 'Mjenjač', value: 'Automatik', icon: 'M6 4v16M12 4v16M18 4v8M6 12h12' },
+        { label: 'Sjedišta', value: '5 osoba', icon: 'M16 20v-2a4 4 0 0 0-8 0v2M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z' },
+        { label: 'Gorivo', value: 'Dizel', icon: 'M4 20V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15M3 20h12M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M7 8h4' },
+        { label: 'Vrata', value: '5 vrata', icon: 'M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M3 21h18M15 12h.01' },
+        { label: 'Prtljažnik', value: '380 L', icon: 'M5 8h14v12H5zM9 8V5h6v3' },
+        { label: 'Klima', value: 'Automatska', icon: 'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9' }
+      ],
+      included: ['Neograničena kilometraža', 'Osnovno osiguranje (CDW)', 'Pomoć na cesti 24/7', 'Zimska oprema']
+    };
+  }
+}
+</script>
+</body>
+</html>

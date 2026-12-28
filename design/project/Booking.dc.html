@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>Rezervacija</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#1D4ED8;text-decoration:none}a:hover{color:#1E3A8A}
+input,select,button{font:inherit}
+.f{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;color:#5B6474}
+.f input{height:46px;border:1px solid #D5DAE1;border-radius:10px;padding:0 12px;color:#0E1525;font-weight:400;font-size:15px;box-sizing:border-box;min-width:0}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0E1525; background: #F5F6F8; min-height: 100vh">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E3E6EB">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: #0E1525">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1D4ED8"></rect><path d="M7 19c0-1.5 1-2.3 2.4-2.5l3-.4 3-3.4c.6-.6 1.4-1 2.3-1h3.1c1 0 1.8.4 2.4 1.1l2.3 2.8c1 .2 1.5 1 1.5 2v1.6c0 .4-.3.8-.8.8H8c-.6 0-1-.4-1-1z" fill="#FFFFFF"></path><circle cx="11.5" cy="20.5" r="2.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5"></circle><circle cx="22.5" cy="20.5" r="2.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5"></circle></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">RentaCar</span>
+</a>
+<a href="CarDetail.dc.html" style="font-weight: 600; font-size: 15px">← Nazad na vozilo</a>
+</nav>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 96px">
+<h1 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -0.01em">Završi rezervaciju</h1>
+
+<ol style="list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; font-weight: 600">
+<li style="display: flex; align-items: center; gap: 8px; color: #15803D"><span style="width: 28px; height: 28px; border-radius: 50%; background: #DCFCE7; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span>Vozilo i datumi</li>
+<li aria-hidden="true" style="color: #C4CAD4; align-self: center">———</li>
+<li aria-current="step" style="display: flex; align-items: center; gap: 8px; color: #1D4ED8"><span style="width: 28px; height: 28px; border-radius: 50%; background: #1D4ED8; color: #FFFFFF; display: flex; align-items: center; justify-content: center">2</span>Podaci i oprema</li>
+<li aria-hidden="true" style="color: #C4CAD4; align-self: center">———</li>
+<li style="display: flex; align-items: center; gap: 8px; color: #5B6474"><span style="width: 28px; height: 28px; border-radius: 50%; background: #E3E6EB; display: flex; align-items: center; justify-content: center">3</span>Potvrda</li>
+</ol>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<form style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+<section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px; padding: 28px">
+<h2 style="margin: 0 0 20px; font-size: 20px">Podaci o vozaču</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<label class="f">Ime<input type="text" placeholder="Amar"></label>
+<label class="f">Prezime<input type="text" placeholder="Hodžić"></label>
+<label class="f">Email<input type="email" placeholder="ime@primjer.ba"></label>
+<label class="f">Telefon<input type="tel" placeholder="+387 6X XXX XXX"></label>
+<label class="f">Broj vozačke dozvole<input type="text" placeholder="[BROJ DOZVOLE]"></label>
+<label class="f">Datum rođenja<input type="date"></label>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px; padding: 28px">
+<h2 style="margin: 0 0 6px; font-size: 20px">Dodatna oprema</h2>
+<p style="margin: 0 0 20px; color: #5B6474; font-size: 14px">Cijene su po danu najma.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<sc-for list="{{extras}}" as="e" hint-placeholder-count="4">
+<label style="display: flex; align-items: flex-start; gap: 12px; border: {{e.border}}; background: {{e.bg}}; border-radius: 12px; padding: 16px; cursor: pointer">
+<input type="checkbox" checked="{{e.on}}" onChange="{{e.toggle}}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1D4ED8; flex: none">
+<span style="flex: 1"><span style="display: block; font-weight: 600; font-size: 15px">{{e.name}}</span><span style="display: block; color: #5B6474; font-size: 13px; margin-top: 4px">{{e.desc}}</span></span>
+<span style="font-weight: 600; font-size: 14px; white-space: nowrap">+{{e.price}} KM</span>
+</label>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 16px; padding: 28px">
+<h2 style="margin: 0 0 20px; font-size: 20px">Način plaćanja</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<label style="display: flex; align-items: center; gap: 12px; border: 2px solid #1D4ED8; background: #F5F8FF; border-radius: 12px; padding: 16px; cursor: pointer; font-size: 15px"><input type="radio" name="pay" checked style="width: 20px; height: 20px; margin: 0; accent-color: #1D4ED8"><span><b>Gotovina pri preuzimanju</b><br><span style="color: #5B6474; font-size: 13px">Plaćaš na šalteru kada preuzmeš vozilo</span></span></label>
+<label style="display: flex; align-items: center; gap: 12px; border: 1px solid #E3E6EB; border-radius: 12px; padding: 16px; cursor: pointer; font-size: 15px"><input type="radio" name="pay" style="width: 20px; height: 20px; margin: 0; accent-color: #1D4ED8"><span><b>Kartica pri preuzimanju</b><br><span style="color: #5B6474; font-size: 13px">Visa, Mastercard ili Maestro na šalteru</span></span></label>
+</div>
+</section>
+
+<label style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #5B6474"><input type="checkbox" style="width: 20px; height: 20px; margin: 0; accent-color: #1D4ED8">Prihvatam uslove najma i politiku privatnosti</label>
+</form>
+
+<aside style="flex: 1 1 320px; max-width: 100%; background: #FFFFFF; border: 1px solid #E3E6EB; border-radius: 20px; padding: 24px; box-sizing: border-box; box-shadow: 0 12px 32px rgba(14,21,37,0.06); display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; gap: 16px; align-items: center">
+<div style="width: 96px; height: 64px; border-radius: 12px; background: #E8EEFD; display: flex; align-items: center; justify-content: center; flex: none">
+<svg viewBox="0 0 240 100" style="width: 80px; color: #1D4ED8" aria-hidden="true"><path d="M18 70C18 60 24 56 34 54L70 50 96 30C102 25 110 22 120 22H160C170 22 178 26 186 33L204 50 218 54C226 56 230 62 230 70V74C230 77 228 78 225 78H210A22 22 0 0 0 166 78H82A22 22 0 0 0 38 78H22C19 78 18 76 18 74Z" fill="currentColor"></path><circle cx="60" cy="78" r="16" fill="#1B2232"></circle><circle cx="188" cy="78" r="16" fill="#1B2232"></circle></svg>
+</div>
+<div><p style="margin: 0; font-weight: 700; font-size: 17px">Volkswagen Golf 8</p><p style="margin: 4px 0 0; color: #5B6474; font-size: 13px">Kompakt · Automatik · Dizel</p></div>
+</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px; border-top: 1px solid #E3E6EB; padding-top: 20px">
+<div><dt style="color: #5B6474; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em">Preuzimanje</dt><dd style="margin: 4px 0 0; font-weight: 500">Pet, 10. jan 2027 · 10:00<br>Sarajevo – Aerodrom</dd></div>
+<div><dt style="color: #5B6474; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em">Povrat</dt><dd style="margin: 4px 0 0; font-weight: 500">Pon, 13. jan 2027 · 10:00<br>Sarajevo – Aerodrom</dd></div>
+</dl>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; border-top: 1px solid #E3E6EB; padding-top: 20px">
+<div style="display: flex; justify-content: space-between"><dt style="color: #5B6474">Najam (3 dana)</dt><dd style="margin: 0">165 KM</dd></div>
+<div style="display: flex; justify-content: space-between"><dt style="color: #5B6474">Dodatna oprema</dt><dd style="margin: 0">{{extrasTotal}} KM</dd></div>
+<div style="display: flex; justify-content: space-between; border-top: 1px solid #E3E6EB; padding-top: 14px; font-weight: 700; font-size: 18px"><dt>Ukupno</dt><dd style="margin: 0">{{total}} KM</dd></div>
+</dl>
+<a href="Confirmation.dc.html" style="height: 52px; display: flex; align-items: center; justify-content: center; background: #1D4ED8; color: #FFFFFF; border-radius: 12px; font-weight: 600; font-size: 16px">Potvrdi rezervaciju</a>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { on: { gps: true } };
+  }
+  renderVals() {
+    const days = 3, base = 165;
+    const list = [
+      { id: 'seat', name: 'Dječje sjedište', desc: 'Za djecu 9–36 kg', price: 8 },
+      { id: 'gps', name: 'GPS navigacija', desc: 'Karte BiH i regije', price: 5 },
+      { id: 'driver', name: 'Dodatni vozač', desc: 'Još jedna osoba smije voziti', price: 10 },
+      { id: 'full', name: 'Puno osiguranje', desc: 'Bez učešća u šteti', price: 15 }
+    ];
+    const on = this.state.on;
+    let extrasTotal = 0;
+    const extras = list.map((e) => {
+      const isOn = !!on[e.id];
+      if (isOn) extrasTotal += e.price * days;
+      return {
+        ...e, on: isOn,
+        border: isOn ? '2px solid #1D4ED8' : '1px solid #E3E6EB',
+        bg: isOn ? '#F5F8FF' : '#FFFFFF',
+        toggle: () => this.setState({ on: { ...on, [e.id]: !isOn } })
+      };
+    });
+    return { extras, extrasTotal, total: base + extrasTotal };
+  }
+}
+</script>
+</body>
+</html>
