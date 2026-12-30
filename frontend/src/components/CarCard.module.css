@@ -1,0 +1,80 @@
+/* Whole card: white surface, border, rounded corners */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden; /* keeps the tinted top inside the rounded corners */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top part: tinted background behind the car */
+.media {
+  position: relative; /* anchor for the absolutely positioned badge */
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Bottom part: name, specs, price */
+.body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1; /* fills the card so footers line up across a row */
+}
+
+.name {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 18px;
+}
+
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.footer {
+  margin-top: auto; /* pushes the footer to the bottom of the card */
+  padding-top: 14px;
+  border-top: 1px solid #eef0f3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.perDay {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.details {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}

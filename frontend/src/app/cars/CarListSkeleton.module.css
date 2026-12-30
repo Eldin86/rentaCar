@@ -1,9 +1,82 @@
-.container {
+/* Same box as CarCard so nothing jumps when real cards arrive */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
   display: flex;
+  flex-direction: column;
 }
 
-.carListSkeleton {
-  border: 1px solid red;
-  width: 250px;
-  height: 350px;
+/* Same height as the tinted top of a real card:
+   24px padding + an invisible box shaped like the car SVG (78% wide, 240x100) */
+.media {
+  padding: 24px;
+  background: #eef0f3;
+}
+
+.media::after {
+  content: "";
+  display: block;
+  width: 78%;
+  margin: 0 auto;
+  aspect-ratio: 240 / 100;
+}
+
+.body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer {
+  padding-top: 14px;
+  border-top: 1px solid #eef0f3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Grey placeholder bar, gently pulsing */
+.line {
+  display: block;
+  background: #e6e9ee;
+  border-radius: 6px;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.count {
+  width: 70px;
+  height: 18px;
+}
+.name {
+  width: 60%;
+  height: 22px;
+}
+.specs {
+  width: 80%;
+  height: 16px;
+}
+.price {
+  width: 90px;
+  height: 28px;
+}
+.button {
+  width: 80px;
+  height: 38px;
+  border-radius: 10px;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Respect users who turned off animations in their OS */
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    animation: none;
+  }
 }
